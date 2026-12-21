@@ -21,11 +21,11 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   body{
-    min-height:100vh;background:var(--ink);color:var(--text);
+    min-height:100svh;background:var(--ink);color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Inter",system-ui,sans-serif;
     font-feature-settings:"cv11","ss01","ss03"; /* Inter alternates that read closer to Apple's SF */
     font-optical-sizing:auto;
-    display:flex;justify-content:center;padding:56px 20px 44px;overflow-x:hidden;letter-spacing:-.01em;
+    display:flex;justify-content:center;align-items:flex-start;padding:48px 20px 24px;overflow-x:hidden;letter-spacing:-.01em;
   }
   /* Aurora backdrop */
   .aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
@@ -64,17 +64,17 @@
   .bio{color:var(--muted);font-size:15.5px;line-height:1.55;margin:14px auto 24px;max-width:370px}
 
   /* Socials: icon tiles with name underneath */
-  .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin-bottom:26px}
-  .socials a{display:flex;flex-direction:column;align-items:center;gap:7px;width:66px;text-decoration:none;color:var(--text)}
+  .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;margin-bottom:24px}
+  .socials a{display:flex;flex-direction:column;align-items:center;gap:8px;width:70px;text-decoration:none;color:var(--text)}
   .socials .tile{
-    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    width:58px;height:58px;border-radius:18px;display:grid;place-items:center;flex:0 0 auto;
     background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
     transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s,box-shadow .35s;
   }
   .socials a:hover .tile{transform:translateY(-4px) scale(1.04);background:var(--grad);border-color:transparent;box-shadow:0 12px 30px rgba(45,140,255,.35)}
-  .socials svg{width:21px;height:21px}
-  .socials .lbl{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;transition:color .25s}
+  .socials svg{width:24px;height:24px}
+  .socials .lbl{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0;transition:color .25s}
   .socials a:hover .lbl{color:var(--text)}
   .socials a[href="#"]{display:none} /* hidden until you add a link */
 
@@ -118,12 +118,12 @@
   .project .links a:hover{border-color:var(--blue);transform:translateY(-1px)}
   .project .links a.primary{background:var(--text);color:var(--ink);border-color:var(--text)}
   .project .links a.primary:hover{background:#fff}
-  .more{display:inline-flex;gap:6px;margin-top:16px;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;transition:color .2s,gap .25s var(--ease)}
+  .more{display:inline-flex;gap:6px;margin-top:14px;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;transition:color .2s,gap .25s var(--ease)}
   .more:hover{color:var(--text);gap:10px}
-  footer{margin-top:38px;color:var(--muted);font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:8px}
+  footer{margin-top:24px;color:var(--muted);font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:8px}
   footer .bit{width:9px;height:9px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px rgba(255,209,102,.7)}
 
-  @media (max-width:420px){h1{font-size:28px}.socials a{width:46px;height:46px}}
+  @media (max-width:480px){h1{font-size:30px}.socials{gap:16px 14px}.socials a{width:72px}.socials .tile{width:62px;height:62px;border-radius:19px}.socials svg{width:27px;height:27px}.socials .lbl{font-size:13px}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
@@ -160,7 +160,7 @@
   </nav>
 
 
-  <a class="cta rise" style="--i:6" href="https://caspianbits.github.io/SheetPilot/" target="_blank" rel="noopener">Try SheetPilot live ↗</a>
+  <a class="cta" href="https://caspianbits.github.io/SheetPilot/" target="_blank" rel="noopener">Try SheetPilot live ↗</a>
 
   <!-- ===== PROJECTS: copy one <article> block to add a new project ===== -->
   <div class="section-title rise" style="--i:7">Projects</div>
@@ -176,10 +176,11 @@
     </article>
 
     <article class="project rise" style="--i:9">
-      <div class="project-top"><h3>habit-ledger</h3><span class="tag repo">Repo</span></div>
+      <div class="project-top"><h3>habit-ledger</h3><span class="tag"><i></i>Live</span></div>
       <p>A tactile, journal-inspired habit tracker.</p>
       <div class="chips"><span>React</span><span>JavaScript</span></div>
       <div class="links">
+        <a class="primary" href="https://caspianbits.github.io/habit-ledger/" target="_blank" rel="noopener">Live demo</a>
         <a href="https://github.com/CaspianBits/habit-ledger" target="_blank" rel="noopener">Code</a>
       </div>
     </article>
